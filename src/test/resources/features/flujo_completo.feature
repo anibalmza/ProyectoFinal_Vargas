@@ -18,8 +18,7 @@ Feature: Flujo completo en OrangeHRM
     Given estoy logueado como "Admin"
     And estoy en la pagina dashboard
     When hago click en el boton pim
-    And ingreso el nombre empleado "john"
-    And hago click en el boton search
+    And busco al empleado "john"
     Then deberia ver un mensaje record found
 
   # ============================================================
@@ -29,8 +28,7 @@ Feature: Flujo completo en OrangeHRM
     Given estoy logueado como "Admin"
     And estoy en la pagina dashboard
     When hago click en el boton pim
-    And ingreso el nombre empleado "*"
-    And hago click en el boton search
+    And busco al empleado "*"
     Then deberia ver un mensaje no record found
 
   # ============================================================
@@ -49,7 +47,7 @@ Feature: Flujo completo en OrangeHRM
     Given estoy logueado como "Admin"
     And estoy en la pagina dashboard
     When hago click en el boton pim
-    And ingreso el nombre empleado "john"
-    And hago click en el boton search
+    And busco al empleado "john"
+    Then deberia ver un mensaje record found
     Then hago click en logout
     And deberia estar en la pagina de login

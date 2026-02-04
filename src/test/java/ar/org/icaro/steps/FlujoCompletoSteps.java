@@ -40,24 +40,18 @@ public class FlujoCompletoSteps {
         System.out.println("   → Click en PIM");
     }
 
-    @And("ingreso el nombre empleado {string}")
-    public void ingresoElNombreEmpleado(String empleado) {
+    @And("busco al empleado {string}")
+    public void buscoAlEmpleado(String empleado) {
         pimPage = new PIMPage(Hooks.driver);
-        pimPage.EmployeenameField(empleado);
-        System.out.println("   → Ingresando usuario: " + empleado);
-    }
-
-    @When("hago click en el boton search")
-    public void hagoClickEnElBotonSearch() {
-        pimPage.clickSearchButton();
-        System.out.println("   → Click en Search");
+        pimPage.searchEmployeeByName(empleado);
+        System.out.println("   → Busco al empleado: " + empleado);
     }
 
     @Then("deberia ver un mensaje record found")
     public void deberiaVerUnMensajeRecordFound() {
         Assert.assertTrue(
-                !(pimPage.isOnNoRecordsFound()),
-                "Debería mostrarse un mensaje ( ) Records Found"
+                pimPage.hasResults(),
+                "Debería mostrarse un mensaje Records Found"
         );
         System.out.println("   ✓ Verificado: Se muestra mensaje ( ) Records Found");
     }
@@ -65,7 +59,7 @@ public class FlujoCompletoSteps {
     @Then("deberia ver un mensaje no record found")
     public void deberiaVerUnMensajeNoRecordFound() {
         Assert.assertTrue(
-                pimPage.isOnNoRecordsFound(),
+                pimPage.isNoRecordsDisplayed(),
                 "Debería mostrarse un mensaje No Records Found"
         );
         System.out.println("   ✓ Verificado: Se muestra mensaje No Records Found");
@@ -86,5 +80,4 @@ public class FlujoCompletoSteps {
         );
         System.out.println("   ✓ Verificado: Estamos en la página de login");
     }
-
 }

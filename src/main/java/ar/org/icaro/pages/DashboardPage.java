@@ -8,7 +8,7 @@ public class DashboardPage extends BasePage{
 
     // Localizadores
     // Título de la página (muestra "OrangeHRM")
-    private By pageTitle = By.className("oxd-topbar-header-title");
+    private By pageHeader = By.className("oxd-topbar-header-title");
 
     // Menú hamburguesa (tres líneas horizontales)
     private By menuButton = By.className("oxd-topbar-header-hamburger");
@@ -64,8 +64,8 @@ public class DashboardPage extends BasePage{
     }
 
     // Obtiene el título de la pagina
-    public String getTitle(){
-        return getText(pageTitle);
+    public String getHeaderText(){
+        return getText(pageHeader);
     }
 
     // Verifica si el menu hamburguesa es visible

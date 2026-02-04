@@ -40,9 +40,20 @@ public class PIMPage extends BasePage {
         click(searchButton);
     }
 
+    // Realiza la busqueda de un empleado por nombre
+    public PIMPage searchEmployeeByName(String employeename) {
+        EmployeenameField(employeename);
+        clickSearchButton();
+        return this;
+    }
 
-    // Verifica si el mensaje No Records Found es visible
-    public boolean isOnNoRecordsFound(){
+    // Verifica si se encontro resultado
+    public boolean hasResults(){
+        return !(isElementVisible(noRecordsFound));
+    }
+
+    // Verifica si No se encontro resultado
+    public boolean isNoRecordsDisplayed(){
         return isElementVisible(noRecordsFound);
     }
 }

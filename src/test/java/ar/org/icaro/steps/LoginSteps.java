@@ -40,10 +40,6 @@ public class LoginSteps {
         System.out.println("   → Click en botón Login");
     }
 
-    // ============================================================
-    // THEN STEPS - Verificaciones
-    // ============================================================
-
     @Then("deberia estar en la pagina de dashboard")
     public void deberiaEstarEnLaPaginaDeDashboard() {
         dashboardPage = new DashboardPage(Hooks.driver);
@@ -57,7 +53,7 @@ public class LoginSteps {
     @And("el titulo deberia ser {string}")
     public void elTituloDeberiaSer(String tituloEsperado) {
         dashboardPage = new DashboardPage(Hooks.driver);
-        String tituloActual = dashboardPage.getTitle();
+        String tituloActual = dashboardPage.getHeaderText();
         Assert.assertEquals(
                 tituloActual,
                 tituloEsperado,
